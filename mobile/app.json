@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Bloom Delivery",
+    "slug": "restaurant-ordering-food-delivery-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "bloomdelivery",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F97316"
+      }
+    }
+  }
+}

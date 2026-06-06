@@ -1,0 +1,137 @@
+@baseUrl = http://127.0.0.1:5010
+@customerEmail = customer@food.test
+@ownerEmail = owner@food.test
+@adminEmail = admin@food.test
+@password = password123
+
+### Health
+GET {{baseUrl}}/health
+
+### Register customer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo Customer",
+  "email": "demo-customer@example.com",
+  "password": "password123",
+  "role": "customer"
+}
+
+### Login customer
+# Copy token from the response into @customerToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{customerEmail}}",
+  "password": "{{password}}"
+}
+
+@customerToken = paste-customer-token-here
+
+### Login restaurant owner
+# Copy token from the response into @ownerToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ownerEmail}}",
+  "password": "{{password}}"
+}
+
+@ownerToken = paste-owner-token-here
+
+### Login admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+### Restaurants
+GET {{baseUrl}}/restaurants
+
+### Restaurant details
+GET {{baseUrl}}/restaurants/restaurant-id-here
+
+### Restaurant menu
+GET {{baseUrl}}/restaurants/restaurant-id-here/menu
+
+### Add item to cart
+POST {{baseUrl}}/cart/items
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "menuItemId": "menu-item-id-here",
+  "quantity": 1,
+  "addonIds": [],
+  "specialInstructions": "Sauce on the side.",
+  "fulfillmentType": "delivery"
+}
+
+### Get cart
+GET {{baseUrl}}/cart
+Authorization: Bearer {{customerToken}}
+
+### Set fulfillment type
+PATCH {{baseUrl}}/cart/fulfillment
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "fulfillmentType": "pickup"
+}
+
+### Validate coupon
+POST {{baseUrl}}/coupons/validate
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "code": "WELCOME15"
+}
+
+### Create order
+POST {{baseUrl}}/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "fulfillmentType": "delivery"
+}
+
+### My orders
+GET {{baseUrl}}/orders/my
+Authorization: Bearer {{customerToken}}
+
+### Order details
+GET {{baseUrl}}/orders/order-id-here
+Authorization: Bearer {{customerToken}}
+
+### Update order status
+PATCH {{baseUrl}}/orders/order-id-here/status
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+{
+  "status": "preparing"
+}
+
+### Create payment intent
+POST {{baseUrl}}/payments/create-intent
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "orderId": "order-id-here",
+  "amount": 19.15,
+  "currency": "USD"
+}
+
+### Notifications
+GET {{baseUrl}}/notifications
+Authorization: Bearer {{customerToken}}
